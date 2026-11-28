@@ -59,4 +59,4 @@ jobs:
         with:
           context: .
           push: true
-          tags: ghcr.io/${{ github.repository_owner }}/docker-web-app:latest
+          tags: ghcr.io/vinothinimuthu-08/docker-web-app:latest
