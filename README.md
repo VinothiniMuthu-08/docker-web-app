@@ -1,3 +1,4 @@
+[![CI/CD Pipeline](https://github.com/VinothiniMuthu-08/docker-web-app/actions/workflows/ci-cd.yml/badge.svg)](https://github.com/VinothiniMuthu-08/docker-web-app/actions/workflows/ci-cd.yml)
 # Docker Web Application
 
 A Node.js web application containerized using Docker with PostgreSQL database integration.
