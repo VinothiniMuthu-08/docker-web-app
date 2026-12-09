@@ -108,4 +108,55 @@ Prometheus target health was verified as UP.
 
 Grafana is connected to Prometheus as its data source.
 
-Dashboard:
+Dashboard:## Grafana Dashboard
+
+Grafana is connected to Prometheus as its data source.
+
+Dashboard: Docker Web App Monitoring
+
+Monitoring panels:
+- Prometheus Target Health History
+- Application Availability
+
+An availability value of 1 indicates that the monitored target is UP.
+
+## Uptime Monitoring
+
+UptimeRobot monitors the application's health endpoint.
+
+- Monitor URL: /health
+- Check interval: 5 minutes
+- Email alerts enabled
+- Monitor status: UP
+
+## Monitoring Architecture
+
+Users
+  |
+  v
+Render Application (Node.js)
+  |
+  +------> PostgreSQL
+  |
+  +------> /metrics
+               |
+               v
+           Prometheus
+               |
+               v
+             Grafana
+
+UptimeRobot monitors the /health endpoint.
+
+Note: Prometheus and Grafana currently run locally using Docker Compose and monitor the live Render application.
+
+## Docker Image
+
+- Image name: docker-web-app:v1
+- Base image: node:22-alpine
+- Approximate image size: 62.2 MB
+
+## Repository
+
+GitHub:
+https://github.com/VinothiniMuthu-08/docker-web-app
