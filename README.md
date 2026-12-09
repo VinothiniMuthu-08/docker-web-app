@@ -1,26 +1,55 @@
-[![CI/CD Pipeline](https://github.com/VinothiniMuthu-08/docker-web-app/actions/workflows/ci-cd.yml/badge.svg)](https://github.com/VinothiniMuthu-08/docker-web-app/actions/workflows/ci-cd.yml)
-# Docker Web Application
+# Docker Web Application – Cloud DevOps Capstone
 
-A Node.js web application containerized using Docker with PostgreSQL database integration.
+[![CI/CD Pipeline](https://github.com/VinothiniMuthu-08/docker-web-app/actions/workflows/ci-cd.yml/badge.svg)](https://github.com/VinothiniMuthu-08/docker-web-app/actions/workflows/ci-cd.yml)
+
+A containerized Node.js web application with PostgreSQL integration, cloud deployment, automated CI/CD, and application monitoring using Prometheus and Grafana.
+
+## Live Application
+
+- **Live URL:** https://docker-web-app-rugd.onrender.com
+- **Health Check:** https://docker-web-app-rugd.onrender.com/health
+- **Database Check:** https://docker-web-app-rugd.onrender.com/db
+- **Prometheus Metrics:** https://docker-web-app-rugd.onrender.com/metrics
 
 ## Technologies Used
+
 - Node.js
 - Express.js
 - PostgreSQL
 - Docker
 - Docker Compose
+- GitHub Actions
+- Render
+- Prometheus
+- Grafana
+- UptimeRobot
 
 ## Features
+
+- Dockerized Node.js application
+- PostgreSQL database integration
 - Multi-stage Docker build
 - Lightweight Alpine Linux image
 - Non-root container user
-- PostgreSQL database integration
-- Container health checks
-- Persistent database storage using Docker volumes
+- Persistent database storage
+- Application health check endpoint
+- Prometheus application metrics
+- Grafana monitoring dashboard
+- Automated CI/CD pipeline using GitHub Actions
+- External uptime monitoring using UptimeRobot
 
-## Run the Application
+## Application Endpoints
 
-Build and start the containers:
+| Endpoint | Description |
+|---|---|
+| `/` | Application home page |
+| `/health` | Application health check |
+| `/db` | PostgreSQL connection test |
+| `/metrics` | Prometheus metrics |
+
+## Docker Setup
+
+Build and start containers:
 
 ```bash
 docker compose up --build -d
@@ -38,28 +67,45 @@ Stop containers:
 docker compose down
 ```
 
-## Application Endpoints
-
-- `/` – Home page
-- `/health` – Application health check
-- `/db` – PostgreSQL connection test
-
-Open in browser:
-
-- http://localhost:3000
-- http://localhost:3000/health
-- http://localhost:3000/db
-
 ## Database Persistence
 
 PostgreSQL data is stored in a named Docker volume called `postgres_data`.
 
-Database persistence was tested by stopping and recreating containers without deleting the volume. The test record remained available.
+Database persistence was tested by stopping and recreating containers without deleting the volume.
 
-## Docker Image
+## Cloud Deployment
 
-Image name: `docker-web-app:v1`
+The application is deployed on Render.
 
-Base image: `node:22-alpine`
+Environment variables are configured through the Render service dashboard.
 
-The final image size is approximately 62.2 MB.
+Database credentials are stored as environment variables and are not committed to GitHub.
+
+## CI/CD Pipeline
+
+GitHub Actions is used for automated integration and deployment-related checks.
+
+The workflow includes:
+
+1. Code checkout.
+2. Dependency installation.
+3. Lint checks.
+4. Unit tests.
+5. Docker image build.
+6. Docker image publishing to GitHub Container Registry.
+
+## Prometheus Monitoring
+
+Prometheus collects application metrics from the live application.
+
+- Metrics endpoint: `/metrics`
+- Scrape interval: 30 seconds
+- Target: `docker-web-app-rugd.onrender.com:443`
+
+Prometheus target health was verified as UP.
+
+## Grafana Dashboard
+
+Grafana is connected to Prometheus as its data source.
+
+Dashboard:
